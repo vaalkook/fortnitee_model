@@ -5,7 +5,9 @@ from joblib import load
 import pathlib
 
 app = FastAPI(title="Fortnite Playstyle Classification")
-
+@app.get("/")
+def home():
+    return {"message": "API Fortnite ML funcionando 🚀. Visita /docs para probar los endpoints."}
 model = load(pathlib.Path("model/fortnite-style.joblib"))
 
 class InputData(BaseModel):
