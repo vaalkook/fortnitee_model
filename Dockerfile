@@ -1,20 +1,26 @@
 # Imagen base de Python
 FROM python:3.12-slim
 
-# Carpeta de trabajo
+# Establecer directorio de trabajo
 WORKDIR /app
 
-# Copiar dependencias e instalarlas
-COPY ./requirements.txt /app/requirements.txt
+# Copiar el archivo de requisitos
+COPY requirements.txt .
+
+# Actualizar pip y herramientas base
 RUN pip install --no-cache-dir --upgrade pip setuptools wheel
+
+# Instalar las dependencias del proyecto
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copiar la aplicación y el modelo
-COPY ./app.py /app/app.py
-COPY ./model /app/model
+# 🔹 Asegurar instalación de joblib explícitamente
+RUN pip install --no-cache-dir joblib==1.4.2
 
-# Exponer el puerto
-EXPOSE 80
+# Copiar todo el código del proyecto
+COPY . .
 
-# Comando de inicio
-CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "80"]
+# Exponer el puerto del servidor
+EXPOSE 8000
+
+# Comando para iniciar la app (FastAPI o Flask)
+CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]
